@@ -59,6 +59,10 @@ window.__ModuleLoader__.load({
 
       return h("div", { style: { padding: "8px 4px" } },
         h("h2", null, "面试提词器"),
+        h(Card, { title: "⭐ 喜欢这个插件？" },
+          h("div", { style: { fontSize: 13, marginBottom: 6 } }, "如果觉得喜欢，请给我星标，我会持续更新。"),
+          h("a", { href: "https://github.com/77qizexin777/dsh-interview-prompter", target: "_blank", rel: "noopener noreferrer", style: { display: "inline-block", padding: "6px 14px", borderRadius: 6, background: "#eab308", color: "#111", textDecoration: "none", fontWeight: "bold" } }, "⭐ 去 GitHub 点个星")
+        ),
         h(Card, { title: "1. 面试前：简历 + 目标岗位" },
           h("div", null, "简历（粘贴文字）"),
           h("textarea", { value: s.resume || "", onChange: (e) => setS(Object.assign({}, s, { resume: e.target.value })), style: { width: "100%", minHeight: 120, marginTop: 4, background: "#111", color: "#eee", border: "1px solid #444" } }),
