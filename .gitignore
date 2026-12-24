@@ -1,0 +1,8 @@
+node_modules/
+sidecar/bin/
+ref/
+jd-*.txt
+*.exe
+*.log
+.DS_Store
+Thumbs.db

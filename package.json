@@ -1,0 +1,29 @@
+{
+  "name": "dsh-interview-prompter",
+  "version": "0.1.0",
+  "description": "面试 AI 提词器：简历生成知识库；面试时采集系统音频→本机语音识别→匹配答案→置顶浮窗逐字显示（防共享捕获）",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ]
+    }
+  }
+}
