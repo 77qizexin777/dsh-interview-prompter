@@ -1,5 +1,9 @@
 # dsh-interview-prompter — 面试 AI 提词器
 
+![面试提词器浮窗效果](docs/screenshot.png)
+
+> **一句话**：腾讯会议 / 微信视频 / QQ 视频面试时，自动听考官的问题（系统音频回环 + 本机离线语音识别）→ 匹配本地题库 / 云端题库 / API 题库 → 置顶半透明浮窗逐字给出答案；**开启屏幕共享时对方看不到这个浮窗**。
+
 DSH 插件。面试前用简历 + 岗位生成题库和能力分析，面试中采集**系统输出声音**（只听考官）→ 本机语音识别 → 匹配题库 → 置顶浮窗逐字显示答案。
 
 ## 安装（本地链接）
@@ -84,3 +88,23 @@ dsh plugin --profile web add "link:./dsh-interview-prompter"
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:sidecar\bin\Overlay.exe sidecar\Overlay.cs
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /out:sidecar\bin\AudioCapture.exe sidecar\AudioCapture.cs
 ```
+
+## English
+
+**dsh-interview-prompter** — an AI interview teleprompter plugin for DeepSeek Harness (DSH) on Windows.
+
+It captures **system audio** (WASAPI loopback — the interviewer's voice only, never your microphone), runs **local speech recognition** (SenseVoice, offline), matches the question against your Q&A bank, and shows the answer in a **top-most translucent overlay** that screen sharing cannot capture (`SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)`).
+
+- Before the interview: paste your resume + job description → LLM generates ~32 likely questions (3 answer styles each) + a capability report
+- During the interview: hotkeys for show/hide, next answer, manual input, listen toggle, page prev/next; drag to move, drag edges to resize, Ctrl+wheel to change font size, left/right arrows to flip pages
+- Question banks: locally generated + online web sources + OCS-style API banks (e.g. Yanxi) + live LLM fallback (streaming, only replaces the previous answer after the first token arrives)
+- Answer history with paging, configurable hotkeys with conflict status, ASR correction dictionary, junk-phrase filter
+
+Requirements: Windows, DSH ≥ 0.2.0-rc.1 with local speech-to-text (`ctx.speechToText` + SenseVoice provider).
+
+```bash
+git clone https://github.com/77qizexin777/dsh-interview-prompter
+dsh plugin --profile web add "link:./dsh-interview-prompter"
+```
+
+License: MIT.
